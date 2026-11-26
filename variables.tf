@@ -25,22 +25,6 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.digital_twins_instances : (
-        length(v.name) >= 3
-      )
-    ])
-    error_message = "[from validate.DigitalTwinsInstanceName: invalid when len(value) < 3]"
-  }
-  validation {
-    condition = alltrue([
-      for k, v in var.digital_twins_instances : (
-        length(v.name) <= 63
-      )
-    ])
-    error_message = "[from validate.DigitalTwinsInstanceName: invalid when len(value) > 63]"
-  }
-  validation {
-    condition = alltrue([
-      for k, v in var.digital_twins_instances : (
         length(v.resource_group_name) <= 90
       )
     ])
@@ -70,6 +54,6 @@ EOT
     ])
     error_message = "[from tags.Validate: invalid when len(value) > 50]"
   }
-  # Note: 10 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 9 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
